@@ -1,6 +1,6 @@
-# Obsidian on Synology
+# Self hosted Obsidian in the browser
 
-**Headless Obsidian in Docker** – run Obsidian in a container and access it through your browser via a virtual desktop (KasmVNC). No local Obsidian install required; ideal for NAS, servers, or remote access.
+**Headless Always running (and syncing) Obsidian in Docker** – run Obsidian in a container and access it through your browser via a virtual desktop (KasmVNC). No local Obsidian install required; ideal for NAS, servers, or remote access.
 
 This project uses a custom image based on [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian), adding an XFCE taskbar for window management. It is designed for headless deployments on Synology NAS (or any Docker host).
 
@@ -62,3 +62,9 @@ volumes:
 ```
 
 Create `~/obsidian-remote` first. Note: an empty mount may require the container to have run once without it to populate defaults.
+
+---
+
+<p align="center">
+  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FCityjohn%2FObsidian-remote&label=Visitors&labelColor=%23555555&countColor=%23d97706" alt="Visitors" />
+</p>
