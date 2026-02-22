@@ -66,5 +66,11 @@ Create `~/obsidian-remote` first. Note: an empty mount may require the container
 ---
 
 <p align="center">
+  <a href="https://star-history.com/#Cityjohn/Obsidian-remote&Timeline" title="Star History">
+    <img src="https://api.star-history.com/svg?repos=Cityjohn/Obsidian-remote&type=Date" alt="Star History Chart" width="500" />
+  </a>
+</p>
+
+<p align="center">
   <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FCityjohn%2FObsidian-remote&label=Visitors&labelColor=%23555555&countColor=%23d97706" alt="Visitors" />
 </p>
