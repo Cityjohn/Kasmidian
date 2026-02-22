@@ -63,6 +63,13 @@ volumes:
 
 Create `~/obsidian-remote` first. Note: an empty mount may require the container to have run once without it to populate defaults.
 
+## Credits
+
+This project builds on:
+
+- **[Obsidian](https://obsidian.md)** — the note-taking application
+- **[Kasm Technologies](https://kasmweb.com)** — the [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) Docker image (Obsidian in a browser) and [KasmVNC](https://github.com/kasmtech/KasmVNC) for web streaming
+
 ---
 
 <p align="center">
