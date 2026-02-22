@@ -1,0 +1,21 @@
+name: obsidian-remote
+
+services:
+  obsidian:
+    build: . # Build the Dockerfile in the current directory
+    image: obsidian-remote:with-taskbar
+    container_name: obsidian-remote
+    restart: unless-stopped
+    shm_size: "1gb" # Shared memory size for the container
+    security_opt:
+      - seccomp:unconfined # Allow unconfined seccomp profile for the container
+    ports:
+      - 6901:6901   # HTTPS - https://synology-ip:6901
+    env_file: # Load environment variables from .env file
+      - .env
+    environment:
+      - VNC_USER=${VNC_USER:-kasm_user} # Default to kasm_user if not set in .env
+      - VNC_PW=${VNC_PW:-changeme123} # Default to changeme123 if not set in .env
+      - TZ=Europe/Amsterdam
+    volumes:
+      - ~/obsidian-remote:/home/kasm_user # Mount the ~/obsidian-remote directory to the /home/kasm_user directory in the container
