@@ -1,12 +1,20 @@
-# Self hosted Obsidian in the browser
+# Kasmidian — Always-on Obsidian for AI agents
+
+> **Part of the [Aristos](https://github.com/Cityjohn/Aristos) system.** Aristos is a personal coaching framework where AI agents (Aris) read your Obsidian vault to coach you based on your actual journal entries. Kasmidian is the infrastructure piece that keeps that vault running 24/7 and accessible to those agents — even when your local machine is off.
 
 > **This is a deployment configuration, not custom software.** It is a Docker Compose setup that deploys the official [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image by [Kasm Technologies](https://kasmweb.com). All the browser-based virtual desktop functionality is provided entirely by KasmWeb — this repo just wires it up and configures it.
 
-**Headless Always running (and syncing) Obsidian in Docker** – run Obsidian in a container and access it through your browser via a virtual desktop (KasmVNC). No local Obsidian install required; ideal for NAS, servers, or remote access.
+## What this is for
 
-The `docker-compose.yml` here deploys the upstream [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image (with a minor XFCE taskbar addition for window management) on a Synology NAS or any Docker host.
+[Aristos](https://github.com/Cityjohn/Aristos) agents need constant, live access to your Obsidian vault — your daily notes, journal entries, commitments, and goals — so they can coach you based on what you've actually written rather than what you remember telling them. That only works if Obsidian is running somewhere all the time, not just when your laptop is open.
 
-**AI agent integration** – Keep Obsidian running 24/7 so AI agents (e.g. OpenClaw, ZeroClaw) have constant access to your vault. Use [Obsidian Sync](https://obsidian.md/sync) to keep the remote vault in sync with your local one. Your agents can always see what you’ve written—personal logs, daily notes, and all—and stay up to date with your thinking.
+Kasmidian solves that. It runs Obsidian headlessly in a Docker container on a NAS or server, keeping it always on and always syncing. The vault mounted into the container is the same vault your agents read from. Use [Obsidian Sync](https://obsidian.md/sync) to keep your local copy in sync with it.
+
+The result: your agents always have access to your notes. No local machine required.
+
+---
+
+**Headless always-running Obsidian in Docker** — accessed through your browser via a virtual desktop (KasmVNC). The `docker-compose.yml` here deploys the upstream [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image (with a minor XFCE taskbar addition for window management) on a Synology NAS or any Docker host.
 
 ## Installation
 
@@ -22,7 +30,7 @@ The `docker-compose.yml` here deploys the upstream [kasmweb/obsidian](https://hu
 
 3. Create the vault directory (used by the volume mount):
    ```bash
-   mkdir -p ~/obsidian-remote
+   mkdir -p ~/kasmidian
    ```
 
 4. Build and start the container:
@@ -56,14 +64,16 @@ Keep `.env` out of version control (it's in `.gitignore`).
 
 ## Data
 
+The vault directory (`~/kasmidian`) is mounted into the container so your notes persist and stay accessible to Aristos agents. This is the same path your agents read from — keeping it mounted and synced via [Obsidian Sync](https://obsidian.md/sync) is what makes the agent integration work.
+
 No volume is mounted by default (to avoid startup issues). To persist data, add to `docker-compose.yml`:
 
 ```yaml
 volumes:
-  - ~/obsidian-remote:/home/kasm_user
+  - ~/kasmidian:/home/kasm_user
 ```
 
-Create `~/obsidian-remote` first. Note: an empty mount may require the container to have run once without it to populate defaults.
+Create `~/kasmidian` first. Note: an empty mount may require the container to have run once without it to populate defaults.
 
 ## Credits
 
@@ -71,6 +81,7 @@ This repo is just a deployment wrapper. All the real work is done by:
 
 - **[Kasm Technologies](https://kasmweb.com)** — the [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) Docker image and [KasmVNC](https://github.com/kasmtech/KasmVNC) that make browser-based virtual desktops possible
 - **[Obsidian](https://obsidian.md)** — the note-taking application being served inside the container
+- **[Aristos](https://github.com/Cityjohn/Aristos)** — the coaching framework this is built to support
 
 ---
 
@@ -79,11 +90,11 @@ This repo is just a deployment wrapper. All the real work is done by:
 ---
 
 <p align="center">
-  <a href="https://star-history.com/#Cityjohn/Obsidian-remote&Timeline" title="Star History">
-    <img src="https://api.star-history.com/svg?repos=Cityjohn/Obsidian-remote&type=Date&theme=dark&transparent=true" alt="Star History Chart" width="500" />
+  <a href="https://star-history.com/#Cityjohn/Kasmidian&Timeline" title="Star History">
+    <img src="https://api.star-history.com/svg?repos=Cityjohn/Kasmidian&type=Date&theme=dark&transparent=true" alt="Star History Chart" width="500" />
   </a>
 </p>
 
 <p align="center">
-  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FCityjohn%2FObsidian-remote&label=Visitors&labelColor=%23555555&countColor=%23d97706" alt="Visitors" />
+  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FCityjohn%2FKasmidian&label=Visitors&labelColor=%23555555&countColor=%23d97706" alt="Visitors" />
 </p>

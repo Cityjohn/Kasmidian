@@ -1,10 +1,10 @@
-name: obsidian-remote
+name: kasmidian
 
 services:
   obsidian:
     build: . # Build the Dockerfile in the current directory
-    image: obsidian-remote:with-taskbar
-    container_name: obsidian-remote
+    image: kasmidian:with-taskbar
+    container_name: kasmidian
     restart: unless-stopped
     shm_size: "1gb" # Shared memory size for the container
     security_opt:
@@ -18,4 +18,4 @@ services:
       - VNC_PW=${VNC_PW:-changeme123} # Default to changeme123 if not set in .env
       - TZ=Europe/Amsterdam
     volumes:
-      - ~/obsidian-remote:/home/kasm_user # Mount the ~/obsidian-remote directory to the /home/kasm_user directory in the container
+      - ~/kasmidian:/home/kasm_user # Mount the ~/kasmidian directory to the /home/kasm_user directory in the container
