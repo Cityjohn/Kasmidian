@@ -1,8 +1,10 @@
 # Self hosted Obsidian in the browser
 
+> **This is a deployment configuration, not custom software.** It is a Docker Compose setup that deploys the official [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image by [Kasm Technologies](https://kasmweb.com). All the browser-based virtual desktop functionality is provided entirely by KasmWeb — this repo just wires it up and configures it.
+
 **Headless Always running (and syncing) Obsidian in Docker** – run Obsidian in a container and access it through your browser via a virtual desktop (KasmVNC). No local Obsidian install required; ideal for NAS, servers, or remote access.
 
-This project uses a custom image based on [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian), adding an XFCE taskbar for window management. It is designed for headless deployments on Synology NAS (or any Docker host).
+The `docker-compose.yml` here deploys the upstream [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image (with a minor XFCE taskbar addition for window management) on a Synology NAS or any Docker host.
 
 **AI agent integration** – Keep Obsidian running 24/7 so AI agents (e.g. OpenClaw, ZeroClaw) have constant access to your vault. Use [Obsidian Sync](https://obsidian.md/sync) to keep the remote vault in sync with your local one. Your agents can always see what you’ve written—personal logs, daily notes, and all—and stay up to date with your thinking.
 
@@ -65,10 +67,14 @@ Create `~/obsidian-remote` first. Note: an empty mount may require the container
 
 ## Credits
 
-This project builds on:
+This repo is just a deployment wrapper. All the real work is done by:
 
-- **[Obsidian](https://obsidian.md)** — the note-taking application
-- **[Kasm Technologies](https://kasmweb.com)** — the [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) Docker image (Obsidian in a browser) and [KasmVNC](https://github.com/kasmtech/KasmVNC) for web streaming
+- **[Kasm Technologies](https://kasmweb.com)** — the [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) Docker image and [KasmVNC](https://github.com/kasmtech/KasmVNC) that make browser-based virtual desktops possible
+- **[Obsidian](https://obsidian.md)** — the note-taking application being served inside the container
+
+---
+
+**For people who are trying their best.**
 
 ---
 
