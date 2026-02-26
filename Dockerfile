@@ -3,13 +3,11 @@ FROM kasmweb/obsidian:1.18.0
 
 USER root
 
-# Reinstall taskbar (removed in base image for "single app" mode)
 RUN apt-get update && \
     apt-get install -y xfce4-panel && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Add panel and window manager to autostart (both profile locations for compatibility)
 COPY autostart/xfce4-panel.desktop autostart/xfwm4.desktop /tmp/
 RUN mkdir -p /home/kasm-default-profile/.config/autostart \
              /home/kasm-user/.config/autostart && \

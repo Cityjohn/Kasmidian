@@ -1,87 +1,49 @@
-# Kasmidian — Always-on Obsidian for AI agents
+# Kasmidian a.k.a Kasmweb self hosted cloud Obsidian with taskbar
 
-> **Part of the [Aristos](https://github.com/Cityjohn/Aristos) system.** Aristos is a personal coaching framework where AI agents (Aris) read your Obsidian vault to coach you based on your actual journal entries. Kasmidian is the infrastructure piece that keeps that vault running 24/7 and accessible to those agents — even when your local machine is off.
+> **This is a deployment configuration, not custom software.** It deploys the official [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image by [Kasm Technologies](https://kasmweb.com) with an XFCE taskbar added for window management. Part of the [Aristos](https://github.com/Cityjohn/Aristos) personal coaching system — keeps Obsidian running 24/7 so AI agents always have access to your vault.
 
-> **This is a deployment configuration, not custom software.** It is a Docker Compose setup that deploys the official [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image by [Kasm Technologies](https://kasmweb.com). All the browser-based virtual desktop functionality is provided entirely by KasmWeb — this repo just wires it up and configures it.
+> **Why the taskbar?** The base image runs Obsidian in single-app mode with no window manager. If you minimize the window there's no way to get it back short of a full reload. The XFCE taskbar fixes that — minimized windows appear as buttons at the bottom, one click to restore.
 
-## What this is for
+## Requirements
 
-[Aristos](https://github.com/Cityjohn/Aristos) agents need constant, live access to your Obsidian vault — your daily notes, journal entries, commitments, and goals — so they can coach you based on what you've actually written rather than what you remember telling them. That only works if Obsidian is running somewhere all the time, not just when your laptop is open.
-
-Kasmidian solves that. It runs Obsidian headlessly in a Docker container on a NAS or server, keeping it always on and always syncing. The vault mounted into the container is the same vault your agents read from. Use [Obsidian Sync](https://obsidian.md/sync) to keep your local copy in sync with it.
-
-The result: your agents always have access to your notes. No local machine required.
-
----
-
-**Headless always-running Obsidian in Docker** — accessed through your browser via a virtual desktop (KasmVNC). The `docker-compose.yml` here deploys the upstream [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image (with a minor XFCE taskbar addition for window management) on a Synology NAS or any Docker host.
+- Docker and Docker Compose on your host (Synology NAS, Linux server, etc.)
+- Port `6901` available on the host
 
 ## Installation
 
-**Prerequisites:** Docker and Docker Compose on your host (Synology NAS, Linux server, etc.).
-
-1. Clone or copy this project to your host.
-
-2. Create `.env` from the example and set your VNC password:
-   ```bash
-   cp .env.example .env
-   # Edit .env and set VNC_PW to your desired password
-   ```
-
-3. Create the vault directory (used by the volume mount):
-   ```bash
-   mkdir -p ~/kasmidian
-   ```
-
-4. Build and start the container:
-   ```bash
-   docker compose up -d --build
-   ```
-   On Synology, use the full path for Docker Compose:
-   ```bash
-   /usr/local/bin/docker-compose up -d --build
-   ```
-
-5. Open `https://<your-host-ip>:6901` in your browser and log in with `kasm_user` and your `VNC_PW`. Accept the self-signed certificate warning if prompted.
-
-## Access
-
-| URL | Login |
-|-----|-------|
-| `https://synology-ip:6901` | User: `kasm_user` · Password: from `VNC_PW` in `.env` |
-
-Accept the self-signed certificate warning in your browser.
-
-### Changing credentials
-
-Edit `.env` to set `VNC_USER` and `VNC_PW` (username is fixed as `kasm_user` by Kasm; the variable is for reference). Then redeploy:
-
 ```bash
-/usr/local/bin/docker-compose up -d --force-recreate
+# Clone the repo
+git clone https://github.com/Cityjohn/Kasmidian.git && cd Kasmidian
+
+# Set your password in docker-compose.yml (VNC_PW=yourpassword)
+
+# Build and start
+/usr/local/bin/docker-compose up -d --build
 ```
 
-Keep `.env` out of version control (it's in `.gitignore`).
+## Usage
 
-## Data
+Open `https://<your-host-ip>:6901` in your browser and accept the self-signed certificate warning.
 
-The vault directory (`~/kasmidian`) is mounted into the container so your notes persist and stay accessible to Aristos agents. This is the same path your agents read from — keeping it mounted and synced via [Obsidian Sync](https://obsidian.md/sync) is what makes the agent integration work.
+| Field    | Value                        |
+|----------|------------------------------|
+| User     | `kasm_user` (fixed, can't be changed) |
+| Password | whatever you set as `VNC_PW` |
 
-No volume is mounted by default (to avoid startup issues). To persist data, add to `docker-compose.yml`:
+**Minimized Obsidian?** Click its button in the taskbar at the bottom of the screen to restore it.
 
+**Persisting your vault:** add a volume mount to `docker-compose.yml`:
 ```yaml
 volumes:
   - ~/kasmidian:/home/kasm_user
 ```
-
-Create `~/kasmidian` first. Note: an empty mount may require the container to have run once without it to populate defaults.
+Create `~/kasmidian` first and let the container run once without the mount to populate defaults.
 
 ## Credits
 
-This repo is just a deployment wrapper. All the real work is done by:
-
-- **[Kasm Technologies](https://kasmweb.com)** — the [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) Docker image and [KasmVNC](https://github.com/kasmtech/KasmVNC) that make browser-based virtual desktops possible
-- **[Obsidian](https://obsidian.md)** — the note-taking application being served inside the container
-- **[Aristos](https://github.com/Cityjohn/Aristos)** — the coaching framework this is built to support
+- **[Kasm Technologies](https://kasmweb.com)** — [kasmweb/obsidian](https://hub.docker.com/r/kasmweb/obsidian) image and [KasmVNC](https://github.com/kasmtech/KasmVNC)
+- **[Obsidian](https://obsidian.md)** — the note-taking app
+- **[Aristos](https://github.com/Cityjohn/Aristos)** — the coaching framework this supports
 
 ---
 
@@ -96,5 +58,7 @@ This repo is just a deployment wrapper. All the real work is done by:
 </p>
 
 <p align="center">
-  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FCityjohn%2FKasmidian&label=Visitors&labelColor=%23555555&countColor=%23d97706" alt="Visitors" />
+  <a href="https://visitor-badge.laobi.icu/badge?page_id=cityjohn.Kasmidian">
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=cityjohn.Kasmidian" alt="Visitors" />
+  </a>
 </p>
